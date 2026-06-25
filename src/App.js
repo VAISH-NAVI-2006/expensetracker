@@ -1,24 +1,84 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import AddIncome from "./pages/AddIncome";
+import AddExpense from "./pages/AddExpense";
+import Transactions from "./pages/Transactions";
+import Reports from "./pages/Reports";
+import Profile from "./pages/Profile";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        <Route
+          path="/dashboard"
+          element={
+            <>
+              <Navbar />
+              <Dashboard />
+            </>
+          }
+        />
+
+        <Route
+          path="/income"
+          element={
+            <>
+              <Navbar />
+              <AddIncome />
+            </>
+          }
+        />
+
+        <Route
+          path="/expense"
+          element={
+            <>
+              <Navbar />
+              <AddExpense />
+            </>
+          }
+        />
+
+        <Route
+          path="/transactions"
+          element={
+            <>
+              <Navbar />
+              <Transactions />
+            </>
+          }
+        />
+
+        <Route
+          path="/reports"
+          element={
+            <>
+              <Navbar />
+              <Reports />
+            </>
+          }
+        />
+
+        <Route
+          path="/profile"
+          element={
+            <>
+              <Navbar />
+              <Profile />
+            </>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
